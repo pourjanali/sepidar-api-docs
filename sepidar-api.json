@@ -58519,6 +58519,267 @@
                 ]
             }
         },
+        "/Users/ECommerceLogin": {
+            "post": {
+                "tags": [
+                    "Users"
+                ],
+                "summary": "ECommerce Login",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "nullable": true,
+                                "writeOnly": true,
+                                "required": [
+                                    "ConnectionCode"
+                                ],
+                                "properties": {
+                                    "ConnectionCode": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "writeOnly": true
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Ok",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "nullable": true,
+                                    "readOnly": true,
+                                    "properties": {
+                                        "AccessToken": {
+                                            "type": "string",
+                                            "nullable": true,
+                                            "readOnly": true
+                                        },
+                                        "RefreshToken": {
+                                            "type": "string",
+                                            "nullable": true,
+                                            "readOnly": true
+                                        },
+                                        "UserID": {
+                                            "type": "integer",
+                                            "format": "int32",
+                                            "readOnly": true
+                                        },
+                                        "Title": {
+                                            "type": "string",
+                                            "nullable": true,
+                                            "readOnly": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/Users/ECommerceRefresh": {
+            "post": {
+                "tags": [
+                    "Users"
+                ],
+                "summary": "ECommerce Refresh",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "nullable": true,
+                                "writeOnly": true,
+                                "required": [
+                                    "RefreshToken"
+                                ],
+                                "properties": {
+                                    "RefreshToken": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "writeOnly": true
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Ok",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "nullable": true,
+                                    "readOnly": true,
+                                    "properties": {
+                                        "AccessToken": {
+                                            "type": "string",
+                                            "nullable": true,
+                                            "readOnly": true
+                                        },
+                                        "RefreshToken": {
+                                            "type": "string",
+                                            "nullable": true,
+                                            "readOnly": true
+                                        },
+                                        "UserID": {
+                                            "type": "integer",
+                                            "format": "int32",
+                                            "readOnly": true
+                                        },
+                                        "Title": {
+                                            "type": "string",
+                                            "nullable": true,
+                                            "readOnly": true
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/Users/ECommerceRevoke": {
+            "post": {
+                "tags": [
+                    "Users"
+                ],
+                "summary": "ECommerce Revoke",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "nullable": true,
+                                "writeOnly": true,
+                                "required": [
+                                    "RefreshToken"
+                                ],
+                                "properties": {
+                                    "RefreshToken": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "writeOnly": true
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Ok",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "nullable": true,
+                                    "readOnly": true,
+                                    "properties": {
+                                        "ResponseType": {
+                                            "type": "string",
+                                            "enum": [
+                                                "Json",
+                                                "Xml",
+                                                "PlainText",
+                                                "Html",
+                                                "File",
+                                                "png",
+                                                "Pdf"
+                                            ],
+                                            "readOnly": true
+                                        },
+                                        "contentType": {
+                                            "type": "string",
+                                            "nullable": true,
+                                            "readOnly": true
+                                        },
+                                        "FileName": {
+                                            "type": "string",
+                                            "nullable": true,
+                                            "readOnly": true
+                                        },
+                                        "StatusCode": {
+                                            "type": "string",
+                                            "enum": [
+                                                "Continue",
+                                                "SwitchingProtocols",
+                                                "OK",
+                                                "Created",
+                                                "Accepted",
+                                                "NonAuthoritativeInformation",
+                                                "NoContent",
+                                                "ResetContent",
+                                                "PartialContent",
+                                                "MultipleChoices",
+                                                "Ambiguous",
+                                                "MovedPermanently",
+                                                "Moved",
+                                                "Found",
+                                                "Redirect",
+                                                "SeeOther",
+                                                "RedirectMethod",
+                                                "NotModified",
+                                                "UseProxy",
+                                                "Unused",
+                                                "TemporaryRedirect",
+                                                "RedirectKeepVerb",
+                                                "BadRequest",
+                                                "Unauthorized",
+                                                "PaymentRequired",
+                                                "Forbidden",
+                                                "NotFound",
+                                                "MethodNotAllowed",
+                                                "NotAcceptable",
+                                                "ProxyAuthenticationRequired",
+                                                "RequestTimeout",
+                                                "Conflict",
+                                                "Gone",
+                                                "LengthRequired",
+                                                "PreconditionFailed",
+                                                "RequestEntityTooLarge",
+                                                "RequestUriTooLong",
+                                                "UnsupportedMediaType",
+                                                "RequestedRangeNotSatisfiable",
+                                                "ExpectationFailed",
+                                                "UpgradeRequired",
+                                                "InternalServerError",
+                                                "NotImplemented",
+                                                "BadGateway",
+                                                "ServiceUnavailable",
+                                                "GatewayTimeout",
+                                                "HttpVersionNotSupported"
+                                            ],
+                                            "readOnly": true
+                                        },
+                                        "Body": {
+                                            "type": "object",
+                                            "format": "int32",
+                                            "nullable": true,
+                                            "readOnly": true,
+                                            "properties": {}
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/Users/Login": {
             "post": {
                 "tags": [
